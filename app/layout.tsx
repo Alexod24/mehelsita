@@ -15,9 +15,31 @@ const oswald = Oswald({
 });
 
 export const metadata: Metadata = {
-  title: "MEHELSITA SEX | Videos, Fotos y Grupo VIP de Telegram",
+  title: "Hola, soy Mehelsita 💖 | Videos, Fotos y Telegram VIP",
   description:
-    "Videos grabados con seguidores, packs de fotos exclusivas, acceso al grupo VIP de Telegram y envíos directos por WhatsApp.",
+    "Hola, soy Mehelsita. Entra a mi grupo VIP de Telegram, adquiere mis videos grabados con seguidores, packs de fotos y coordina directo por WhatsApp.",
+  openGraph: {
+    title: "Hola, soy Mehelsita 💖 | Videos, Fotos y Telegram VIP",
+    description:
+      "Hola, soy Mehelsita. Entra a mi grupo VIP de Telegram, adquiere mis videos grabados con seguidores, packs de fotos y coordina directo por WhatsApp.",
+    images: [
+      {
+        url: "/fotos/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mehelsita Sex",
+      },
+    ],
+    type: "website",
+    locale: "es_PE",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hola, soy Mehelsita 💖 | Videos, Fotos y Telegram VIP",
+    description:
+      "Hola, soy Mehelsita. Entra a mi grupo VIP de Telegram, adquiere mis videos grabados con seguidores, packs de fotos y coordina directo por WhatsApp.",
+    images: ["/fotos/og-preview.jpg"],
+  },
 };
 
 export default function RootLayout({

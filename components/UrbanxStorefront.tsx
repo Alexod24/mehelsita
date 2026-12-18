@@ -25,6 +25,7 @@ import {
   X,
   Check,
   Trash2,
+  Menu,
 } from "lucide-react";
 import {
   HERO_DATA,
@@ -101,6 +102,7 @@ export default function UrbanxStorefront() {
   const [activeShowcaseIdx, setActiveShowcaseIdx] = useState<number>(2);
   const [cartItems, setCartItems] = useState<ProductItem[]>([]);
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -358,8 +360,54 @@ export default function UrbanxStorefront() {
                 {cartItems.length}
               </span>
             </button>
+            <button
+              type="button"
+              aria-label="Menu"
+              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              className="lg:hidden text-[#111111] hover:text-[#D90429] transition-colors cursor-pointer"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Nav Drawer */}
+        {isMobileMenuOpen && (
+          <div className="lg:hidden bg-[#FFFFFF] border-t border-neutral-200 px-4 py-4 space-y-3 text-xs font-bold uppercase tracking-[0.08em]">
+            <a
+              href="#"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-1.5 text-[#D90429]"
+            >
+              INICIO
+            </a>
+            <a
+              href="#new-drops"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-1.5 text-[#111111]"
+            >
+              VIDEOS Y FOTOS
+            </a>
+            <a
+              href="#categories"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-1.5 text-[#111111]"
+            >
+              TELEGRAM VIP
+            </a>
+            <a
+              href="#catalogo"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-1.5 text-[#111111]"
+            >
+              CATÁLOGO WHATSAPP
+            </a>
+          </div>
+        )}
       </header>
 
       <main className="flex-1">
@@ -433,7 +481,7 @@ export default function UrbanxStorefront() {
             </div>
 
             {/* Centered Model Cutout Flush to Bottom */}
-            <div className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 h-[96%] sm:h-[104%] flex items-end justify-center animate-fade-up">
+            <div className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 h-[68%] sm:h-[104%] flex items-end justify-center animate-fade-up">
               <img
                 src={HERO_DATA.image}
                 alt="VALERIA Exclusive Content"
@@ -748,7 +796,7 @@ export default function UrbanxStorefront() {
                 ].map((item, idx) => (
                   <div
                     key={`${row}-${item.id}-${idx}`}
-                    className="w-36 h-36 sm:w-44 sm:h-44 mr-4 rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-neutral-900"
+                    className="w-28 h-28 sm:w-44 sm:h-44 mr-3 sm:mr-4 rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-neutral-900"
                   >
                     <img
                       src={item.image}
